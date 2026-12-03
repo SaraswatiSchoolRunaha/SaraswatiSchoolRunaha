@@ -17,6 +17,7 @@ export const sheetUrls = {
     'Teachers' :'https://script.google.com/macros/s/AKfycbztzZj_bSZd6kJ8jKyco_K2SxIOXrF5TQ4WqwbFCSI-0b1gAA1_Hf-qUJtOT1ckFwnQ/exec',
     'TeacherAttendance':'https://script.google.com/macros/s/AKfycbztzZj_bSZd6kJ8jKyco_K2SxIOXrF5TQ4WqwbFCSI-0b1gAA1_Hf-qUJtOT1ckFwnQ/exec',
     'SalaryReport': 'https://script.google.com/macros/s/AKfycbztzZj_bSZd6kJ8jKyco_K2SxIOXrF5TQ4WqwbFCSI-0b1gAA1_Hf-qUJtOT1ckFwnQ/exec',
+    'Exam_2026_27': 'https://script.google.com/macros/s/AKfycbwohwnmE5h6N4UwnmPFZl56FR6Sp5xeNygU23H8zZtfUmyXeLxNTfphXvbRH_IM5aT2-w/exec',
 };
 
 // Double Language System Array Map (Hindi + English)
