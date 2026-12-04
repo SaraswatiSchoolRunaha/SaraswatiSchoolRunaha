@@ -62,22 +62,82 @@ function getMaxValue(student, subject) {
 // ==========================================
 export function showExamMarksEntry() {
     document.getElementById("contentArea").innerHTML = `
+        <style>
+            @media (max-width: 640px) {
+                .mob-filter-box,
+                .mob-save-box {
+                    flex-direction: column !important;
+                    align-items: stretch !important;
+                }
+                .mob-filter-box > div,
+                .mob-filter-box > button,
+                .mob-save-box input,
+                .mob-save-box button {
+                    width: 100% !important;
+                    min-width: 100% !important;
+                    font-size: 16px !important;
+                }
+            }
+            .mob-table-wrap {
+                width: 100%;
+                max-width: 100vw;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                border-radius: 8px;
+                box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+                border: 1px solid #e2e8f0;
+            }
+            .mob-marks-table {
+                width: 100%;
+                min-width: 660px;
+                border-collapse: collapse;
+                background: white;
+                font-family: sans-serif;
+            }
+            .mob-marks-table th,
+            .mob-marks-table td {
+                padding: 10px 8px;
+                white-space: nowrap;
+                font-size: 14px;
+            }
+            .mob-marks-table th:nth-child(3),
+            .mob-marks-table td:nth-child(3) {
+                position: sticky;
+                left: 0;
+                z-index: 2;
+                background: inherit;
+                box-shadow: 2px 0 4px rgba(0, 0, 0, 0.08);
+            }
+            .mob-marks-table thead th:nth-child(3) {
+                background: #1e3a8a;
+            }
+            .mob-marks-table input.examMarkInput {
+                width: 85px !important;
+                min-height: 38px;
+                padding: 6px 8px !important;
+                font-size: 16px !important;
+                border: 1px solid #cbd5e1;
+                border-radius: 4px;
+                box-sizing: border-box;
+            }
+        </style>
+
         <div>
-            <h2 style="color:#1e3a8a; margin-top:0;">
+            <h2 style="color:#1e3a8a; margin-top:0; font-size:20px;">
                 <i class="fa-solid fa-file-pen"></i> परीक्षा अंक प्रविष्टि (Exam Marks Entry)
             </h2>
 
-            <div style="display:flex; gap:10px; flex-wrap:wrap; background:#f8fafc; padding:15px; margin-bottom:12px; align-items:flex-end; border-radius:8px; border:1px solid #e2e8f0;">
+            <div class="mob-filter-box" style="display:flex; gap:10px; flex-wrap:wrap; background:#f8fafc; padding:15px; margin-bottom:12px; align-items:flex-end; border-radius:8px; border:1px solid #e2e8f0;">
                 <div style="flex:1; min-width:130px;">
                     <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:4px;">शैक्षणिक सत्र</label>
-                    <select id="examEntrySession" style="width:100%; height:40px; border:1px solid #cbd5e1; border-radius:6px; padding:0 8px;">
+                    <select id="examEntrySession" style="width:100%; height:40px; border:1px solid #cbd5e1; border-radius:6px; padding:0 8px; font-size:16px;">
                         ${EXAM_SESSIONS.map(s => `<option value="${s}">${s}</option>`).join('')}
                     </select>
                 </div>
 
                 <div style="flex:1; min-width:130px;">
                     <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:4px;">कक्षा</label>
-                    <select id="examEntryClass" style="width:100%; height:40px; border:1px solid #cbd5e1; border-radius:6px; padding:0 8px;">
+                    <select id="examEntryClass" style="width:100%; height:40px; border:1px solid #cbd5e1; border-radius:6px; padding:0 8px; font-size:16px;">
                         <option value="">-- कक्षा चुनें --</option>
                         ${EXAM_CLASSES.map(c => `<option value="${c}">${c}</option>`).join('')}
                     </select>
@@ -85,21 +145,21 @@ export function showExamMarksEntry() {
 
                 <div style="flex:1; min-width:140px;">
                     <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:4px;">परीक्षा</label>
-                    <select id="examEntryType" style="width:100%; height:40px; border:1px solid #cbd5e1; border-radius:6px; padding:0 8px;">
+                    <select id="examEntryType" style="width:100%; height:40px; border:1px solid #cbd5e1; border-radius:6px; padding:0 8px; font-size:16px;">
                         ${EXAM_TYPES.map(e => `<option value="${e.value}">${e.label}</option>`).join('')}
                     </select>
                 </div>
 
                 <div style="flex:1; min-width:140px;">
                     <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:4px;">विषय</label>
-                    <select id="examEntrySubject" style="width:100%; height:40px; border:1px solid #cbd5e1; border-radius:6px; padding:0 8px;">
+                    <select id="examEntrySubject" style="width:100%; height:40px; border:1px solid #cbd5e1; border-radius:6px; padding:0 8px; font-size:16px;">
                         ${EXAM_SUBJECTS.map(sub => `<option value="${sub}">${sub}</option>`).join('')}
                     </select>
                 </div>
 
                 <div style="flex:1; min-width:120px;">
                     <label style="display:block; font-size:12px; font-weight:bold; margin-bottom:4px;">अंक प्रकार</label>
-                    <select id="examEntryComponent" style="width:100%; height:40px; border:1px solid #cbd5e1; border-radius:6px; padding:0 8px;">
+                    <select id="examEntryComponent" style="width:100%; height:40px; border:1px solid #cbd5e1; border-radius:6px; padding:0 8px; font-size:16px;">
                         <option value="TOTAL">TOTAL</option>
                         <option value="TH">TH (Theory)</option>
                         <option value="PR">PR (Practical)</option>
@@ -107,7 +167,7 @@ export function showExamMarksEntry() {
                 </div>
 
                 <button id="btnLoadExamStudents"
-                    style="height:40px; padding:0 20px; background:#1e3a8a; color:white; border:none; border-radius:6px; cursor:pointer; font-weight:bold;">
+                    style="height:42px; padding:0 20px; background:#1e3a8a; color:white; border:none; border-radius:6px; cursor:pointer; font-weight:bold; font-size:15px;">
                     🔍 छात्र लोड करें
                 </button>
             </div>
@@ -162,17 +222,17 @@ function renderMarksEntryGrid(students, meta) {
             सत्र: ${meta.session} | कक्षा: ${meta.cls} | परीक्षा: ${meta.exam} | विषय: ${meta.subject} (${meta.component})
         </div>
 
-        <div style="overflow-x:auto; border-radius:8px; box-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1);">
-            <table style="width:100%; border-collapse:collapse; background:white; font-family:sans-serif;">
+        <div class="mob-table-wrap">
+            <table class="mob-marks-table">
                 <thead>
                     <tr style="background:#1e3a8a; color:white; text-align:left;">
-                        <th style="padding:12px;">Scholar No</th>
-                        <th style="padding:12px;">Roll No</th>
-                        <th style="padding:12px;">छात्र का नाम</th>
-                        <th style="padding:12px;">पिता का नाम</th>
-                        <th style="padding:12px;">MAX अंक</th>
-                        <th style="padding:12px;">अंक (${meta.exam}.${meta.component}.${meta.subject})</th>
-                        <th style="padding:12px;">स्थिति</th>
+                        <th>Scholar No</th>
+                        <th>Roll No</th>
+                        <th>छात्र का नाम</th>
+                        <th>पिता का नाम</th>
+                        <th>MAX अंक</th>
+                        <th>अंक (${meta.exam}.${meta.component}.${meta.subject})</th>
+                        <th>स्थिति</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -186,12 +246,12 @@ function renderMarksEntryGrid(students, meta) {
 
         html += `
             <tr style="border-bottom:1px solid #e2e8f0; background:${isLocked ? '#fef2f2' : 'white'};">
-                <td style="padding:10px;">${scholarNo}</td>
-                <td style="padding:10px;">${getRollNo(st)}</td>
-                <td style="padding:10px; font-weight:600;">${getStudentName(st)}</td>
-                <td style="padding:10px;">${getFatherName(st)}</td>
-                <td style="padding:10px; font-weight:bold; color:#1e3a8a;">${maxVal !== null ? maxVal : '-'}</td>
-                <td style="padding:10px;">
+                <td>${scholarNo}</td>
+                <td>${getRollNo(st)}</td>
+                <td style="font-weight:600;">${getStudentName(st)}</td>
+                <td>${getFatherName(st)}</td>
+                <td style="font-weight:bold; color:#1e3a8a;">${maxVal !== null ? maxVal : '-'}</td>
+                <td>
                     <input type="number"
                         class="examMarkInput"
                         data-scholar="${scholarNo}"
@@ -200,10 +260,9 @@ function renderMarksEntryGrid(students, meta) {
                         step="any"
                         min="0"
                         ${maxVal !== null ? `max="${maxVal}"` : ''}
-                        ${isLocked ? 'disabled' : ''}
-                        style="width:100px; padding:6px 8px; border:1px solid #cbd5e1; border-radius:4px;">
+                        ${isLocked ? 'disabled' : ''}>
                 </td>
-                <td style="padding:10px;">
+                <td>
                     ${isLocked
                         ? '<span style="background:#fee2e2; color:#991b1b; padding:3px 8px; border-radius:4px; font-size:12px; font-weight:bold;">Locked</span>'
                         : '<span style="background:#dcfce7; color:#166534; padding:3px 8px; border-radius:4px; font-size:12px; font-weight:bold;">Open</span>'}
@@ -217,7 +276,7 @@ function renderMarksEntryGrid(students, meta) {
             </table>
         </div>
 
-        <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:12px; justify-content:center; align-items:center;">
+        <div class="mob-save-box" style="margin-top:16px; display:flex; flex-wrap:wrap; gap:12px; justify-content:center; align-items:center;">
             <input type="text" id="entryTeacherName" placeholder="शिक्षक का नाम लिखें"
                 style="height:42px; padding:0 12px; border:1px solid #cbd5e1; border-radius:6px; min-width:220px;">
             <button id="btnSaveBatchMarks"
